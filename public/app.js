@@ -30,7 +30,14 @@ function button(label, onClick, disabled = false) {
   b.type = "button";
   b.textContent = label;
   b.disabled = disabled;
-  b.addEventListener("click", onClick);
+  b.addEventListener("click", async () => {
+    b.disabled = true; // stop a second click while the request runs
+    try {
+      await onClick();
+    } finally {
+      b.disabled = false;
+    }
+  });
   return b;
 }
 
