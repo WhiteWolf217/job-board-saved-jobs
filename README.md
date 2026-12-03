@@ -73,8 +73,8 @@ view "save this" succeeded, and the client does not need to know whether it was 
 - **Saved lists per student.** Right now there is one shared list for everyone using the
   server. With sign-in, the file would become a map of user id to job ids (or a small SQLite
   table once there are many users).
-- **Update the page without a full refresh** after save/remove, and disable the button while
-  the request is in flight so a double click sends one request.
+- **Update the page without a full refresh** after save/remove: today each change reloads
+  both lists from the API.
 - **Browser tests** (for example Playwright) for the page itself; the current tests cover the
   store and the API but not `public/app.js`.
 
@@ -84,6 +84,9 @@ I used Claude Code (an AI coding assistant) for this feature. It wrote `lib/save
 saved-jobs routes in `server.js`, the changes to `public/`, both new test files and this
 README section, and it ran the tests and checked the API against a running server.
 
-What I did: I set the requirements and reviewed the code and this write-up. I ran the app
-and checked saving, reloading and removing in the browser. I chose to keep the generated
-code as it is rather than change it, because it met the brief and the tests passed.
+What I did: I set the requirements, reviewed the code and this write-up, set up the
+environment and debugged a setup problem with it, and checked saving, reloading and
+removing in the browser. I also made one change myself: in `public/app.js`, each Save and
+Remove button now turns itself off while its request runs (and back on in a `finally`, so
+it recovers if the request fails). Before that, a quick double click sent the same request
+twice.
